@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORA | Premium Login</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --accent: #8b5cf6;
+    --accent2: #06b6d4;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: #070914;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 30px 16px;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 15% 20%, #4c1d9560, transparent 40%),
+      radial-gradient(ellipse at 85% 80%, #0891b240, transparent 40%),
+      #070914;
+}
+
+.orb {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .35;
+    animation: float 10s infinite alternate ease-in-out;
+}
+
+.orb.one {
+    background: #7c3aed;
+    top: -100px;
+    left: -100px;
+}
+
+.orb.two {
+    background: #0891b2;
+    bottom: -120px;
+    right: -100px;
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(100px, 80px) scale(1.2); }
+}
+
+/* MAIN CARD */
+
+.container {
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+    animation: appear .9s ease forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-card {
+    position: relative;
+    padding: 45px 40px;
+    border-radius: 25px;
+    background: rgba(15, 20, 40, .78);
+    border: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 0 25px 80px rgba(0,0,0,.5);
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #a78bfa, #22d3ee, transparent);
+    box-shadow: 0 0 20px #8b5cf6;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.logo-icon {
+    width: 47px;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 21px;
+    color: white;
+    background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+    box-shadow: 0 0 25px #8b5cf650;
+}
+
+.logo-name {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo-name span {
+    color: #a78bfa;
+}
+
+/* HEADING */
+
+.heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.heading h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.heading h1 span {
+    background: linear-gradient(90deg, #a78bfa, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.heading p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* INPUTS */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #cbd5e1;
+    letter-spacing: .4px;
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box input {
+    width: 100%;
+    height: 53px;
+    padding: 0 45px;
+    border-radius: 12px;
+    outline: none;
+    border: 1px solid rgba(148,163,184,.2);
+    background: rgba(255,255,255,.045);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.input-box input::placeholder {
+    color: #64748b;
+}
+
+.input-box input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px #8b5cf620, 0 0 20px #8b5cf620;
+    background: rgba(139,92,246,.07);
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8b5cf6;
+    font-size: 15px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* OPTIONS */
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 26px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.remember input {
+    accent-color: #8b5cf6;
+    width: 14px;
+    height: 14px;
+}
+
+.options a {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+.options a:hover {
+    color: #22d3ee;
+}
+
+/* BUTTON */
+
+.login-btn {
+    position: relative;
+    width: 100%;
+    height: 54px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    letter-spacing: .5px;
+    cursor: pointer;
+    background: linear-gradient(100deg, #7c3aed, #6366f1, #0891b2);
+    background-size: 200% auto;
+    transition: .4s;
+    box-shadow: 0 8px 25px #7c3aed40;
+}
+
+.login-btn:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px #7c3aed65;
+}
+
+.login-btn:active {
+    transform: scale(.98);
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 27px 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,.1);
+}
+
+/* SOCIAL */
+
+.social-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.social-btn {
+    height: 48px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 11px;
+    background: rgba(255,255,255,.04);
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.social-btn:hover {
+    border-color: #8b5cf6;
+    background: #8b5cf615;
+    transform: translateY(-2px);
+}
+
+.social-btn i {
+    margin-right: 8px;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+.signup {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.signup a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.signup a:hover {
+    color: #22d3ee;
+}
+
+.security {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 23px;
+    font-size: 10px;
+    color: #64748b;
+}
+
+.security i {
+    color: #34d399;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 14px;
+    }
+
+    .login-card {
+        padding: 35px 23px;
+        border-radius: 20px;
+    }
+
+    .heading h1 {
+        font-size: 26px;
+    }
+
+    .logo {
+        margin-bottom: 28px;
+    }
+
+    .logo-name {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 350px) {
+    .login-card {
+        padding: 30px 17px;
+    }
+
+    .social-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+</div>
+
+<div class="container">
+
+    <div class="login-card">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div class="logo-name">VEL<span>ORA</span></div>
+        </div>
+
+        <div class="heading">
+            <h1>Welcome <span>Back!</span></h1>
+            <p>Enter your credentials to access your account<br>and continue your journey.</p>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <div class="input-box">
+                    <i class="fa-regular fa-envelope input-icon"></i>
+                    <input type="email" id="email"
+                    placeholder="Enter your email address" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="password"
+                    placeholder="Enter your password" required minlength="6">
+                    <i class="fa-regular fa-eye toggle-password"
+                    id="togglePassword"></i>
+                </div>
+            </div>
+
+            <div class="options">
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <a href="#" id="forgotLink">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                login <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="divider">OR CONTINUE WITH</div>
+
+        <div class="social-buttons">
+            <button class="social-btn" type="button" id="googleBtn">
+                <i class="fa-brands fa-google"></i> Google
+            </button>
+
+            <button class="social-btn" type="button" id="githubBtn">
+                <i class="fa-brands fa-github"></i> GitHub
+            </button>
+        </div>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="#" id="signupLink">Create Account</a>
+        </div>
+
+        <div class="security">
+            <i class="fa-solid fa-shield-halved"></i>
+            Secure & Encrypted Connection
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// SHOW / HIDE PASSWORD
+
+const password = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", () => {
+    const isPassword = password.type === "password";
+
+    password.type = isPassword ? "text" : "password";
+
+    togglePassword.classList.toggle("fa-eye", !isPassword);
+    togglePassword.classList.toggle("fa-eye-slash", isPassword);
+});
+
+// LOGIN FORM
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const btn = document.getElementById("loginBtn");
+
+    btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Please wait...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+        alert("Login UI is working! Connect a backend to authenticate your account.");
+
+        btn.innerHTML = 'Sign In <i class="fa-solid fa-arrow-right"></i>';
+        btn.disabled = false;
+    }, 1000);
+});
+
+// DEMO LINKS
+
+document.getElementById("forgotLink").addEventListener("click", function(e) {
+    e.preventDefault();
+    alert("Connect your password recovery page here.");
+});
+
+document.getElementById("signupLink").addEventListener("click", function(e) {
+    e.preventDefault();
+    alert("Connect your registration page here.");
+});
+
+document.getElementById("googleBtn").addEventListener("click", function() {
+    alert("Google authentication is not connected yet.");
+});
+
+document.getElementById("githubBtn").addEventListener("click", function() {
+    alert("GitHub authentication is not connected yet.");
+});
+
+</script>
+
+</body>
+</html>
